@@ -2,6 +2,12 @@
 
 A full-stack AWS serverless application that connects content creators with brand campaigns using AI-powered matching, intelligent content creation assistance, and ML-based performance prediction.
 
+## 🚀 Live Demo
+
+**Try the application:** [http://creator-brand-platform-frontend.s3-website.ap-south-1.amazonaws.com/login](http://creator-brand-platform-frontend.s3-website.ap-south-1.amazonaws.com/login)
+
+> **Note**: Please use a desktop browser or enable "Desktop Site" mode on mobile devices for the best experience.
+
 ## 🎯 Overview
 
 This platform revolutionizes how brands discover and collaborate with content creators by leveraging AI/ML technologies to:
