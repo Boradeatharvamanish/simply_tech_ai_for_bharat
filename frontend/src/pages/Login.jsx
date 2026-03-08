@@ -149,15 +149,34 @@ function Login({ onLogin, onSwitchToRegister }) {
           </p>
         </div>
 
-        <div style={{ marginTop: '20px', padding: '16px', background: '#f7fafc', borderRadius: '6px' }}>
-          <p style={{ fontSize: '12px', fontWeight: '600', marginBottom: '8px', color: '#666' }}>
-            Demo Accounts:
+        <div style={{ marginTop: '20px', padding: '16px', background: '#f7fafc', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+          <p style={{ fontSize: '13px', fontWeight: '700', marginBottom: '12px', color: '#2d3748' }}>
+            Test Accounts:
           </p>
-          <p style={{ fontSize: '12px', color: '#666', marginBottom: '4px' }}>
-            <strong>Creator:</strong> creator@demo.com / demo123
-          </p>
-          <p style={{ fontSize: '12px', color: '#666' }}>
-            <strong>Brand:</strong> brand@demo.com / demo123
+          <div style={{ marginBottom: '10px' }}>
+            <p style={{ fontSize: '12px', fontWeight: '600', color: '#667eea', marginBottom: '4px' }}>
+              Creator Account:
+            </p>
+            <p style={{ fontSize: '11px', color: '#4a5568', marginBottom: '2px' }}>
+              Email: <code style={{ background: '#fff', padding: '2px 6px', borderRadius: '3px', fontSize: '11px' }}>shwetali@google.com</code>
+            </p>
+            <p style={{ fontSize: '11px', color: '#4a5568' }}>
+              Password: <code style={{ background: '#fff', padding: '2px 6px', borderRadius: '3px', fontSize: '11px' }}>Atharva@30</code>
+            </p>
+          </div>
+          <div style={{ marginBottom: '10px' }}>
+            <p style={{ fontSize: '12px', fontWeight: '600', color: '#667eea', marginBottom: '4px' }}>
+              Brand Account:
+            </p>
+            <p style={{ fontSize: '11px', color: '#4a5568', marginBottom: '2px' }}>
+              Email: <code style={{ background: '#fff', padding: '2px 6px', borderRadius: '3px', fontSize: '11px' }}>borademathy2004@gmail.com</code>
+            </p>
+            <p style={{ fontSize: '11px', color: '#4a5568' }}>
+              Password: <code style={{ background: '#fff', padding: '2px 6px', borderRadius: '3px', fontSize: '11px' }}>Atharva@30</code>
+            </p>
+          </div>
+          <p style={{ fontSize: '11px', color: '#718096', marginTop: '10px', fontStyle: 'italic' }}>
+            Note: You can also create your own account using the registration page.
           </p>
         </div>
       </div>
