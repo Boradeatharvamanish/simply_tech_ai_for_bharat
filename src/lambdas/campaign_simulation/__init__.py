@@ -1,0 +1,1 @@
+# Campaign simulation Lambda function

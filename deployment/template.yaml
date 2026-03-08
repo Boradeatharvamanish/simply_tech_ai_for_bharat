@@ -1,0 +1,94 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Creator-Brand Platform Lambda Functions
+
+Globals:
+  Function:
+    Runtime: python3.11
+    Timeout: 30
+    MemorySize: 512
+    Environment:
+      Variables:
+        PYTHONPATH: /var/task
+
+Resources:
+  AuthFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: creator-brand-platform-auth-handler
+      CodeUri: ../src/lambdas/auth/
+      Handler: handler.lambda_handler
+      Role: arn:aws:iam::818811142258:role/creator-brand-platform-lambda-role
+      Layers:
+        - !Ref DependenciesLayer
+
+  MatchingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: creator-brand-platform-matching-handler
+      CodeUri: ../src/lambdas/matching/
+      Handler: handler.lambda_handler
+      Role: arn:aws:iam::818811142258:role/creator-brand-platform-lambda-role
+      Layers:
+        - !Ref DependenciesLayer
+
+  ContentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: creator-brand-platform-content-handler
+      CodeUri: ../src/lambdas/content/
+      Handler: handler.lambda_handler
+      Role: arn:aws:iam::818811142258:role/creator-brand-platform-lambda-role
+      Layers:
+        - !Ref DependenciesLayer
+
+  AssignmentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: creator-brand-platform-assignment-handler
+      CodeUri: ../src/lambdas/assignment/
+      Handler: handler.lambda_handler
+      Role: arn:aws:iam::818811142258:role/creator-brand-platform-lambda-role
+      Layers:
+        - !Ref DependenciesLayer
+
+  NotificationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: creator-brand-platform-notification-handler
+      CodeUri: ../src/lambdas/notification/
+      Handler: handler.lambda_handler
+      Role: arn:aws:iam::818811142258:role/creator-brand-platform-lambda-role
+      Layers:
+        - !Ref DependenciesLayer
+
+  PredictionFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: creator-brand-platform-prediction-handler
+      CodeUri: ../src/lambdas/prediction/
+      Handler: handler.lambda_handler
+      Role: arn:aws:iam::818811142258:role/creator-brand-platform-lambda-role
+      Layers:
+        - !Ref DependenciesLayer
+
+  TrendFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: creator-brand-platform-trend-handler
+      CodeUri: ../src/lambdas/trend/
+      Handler: handler.lambda_handler
+      Role: arn:aws:iam::818811142258:role/creator-brand-platform-lambda-role
+      Layers:
+        - !Ref DependenciesLayer
+
+  DependenciesLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: creator-brand-platform-dependencies
+      Description: Python dependencies for Creator-Brand Platform
+      ContentUri: ./layer/
+      CompatibleRuntimes:
+        - python3.11
+    Metadata:
+      BuildMethod: python3.11
