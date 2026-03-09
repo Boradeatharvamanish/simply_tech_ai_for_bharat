@@ -61,11 +61,25 @@ export const getContentCalendar = (creatorId) => api.get(`/creators/${creatorId}
 
 // Content Generation
 export const generateContentFromIdea = (creatorId, idea) => 
-  api.post('/content/generate', { creator_id: creatorId, source: 'idea', idea_text: idea });
+  api.post('/content/generate', { 
+    creator_id: creatorId, 
+    source_type: 'creator_idea', 
+    input_text: idea 
+  });
 export const generateContentFromTrend = (creatorId, trendData) => 
-  api.post('/content/generate', { creator_id: creatorId, source: 'trend', trend_data: trendData });
+  api.post('/content/generate', { 
+    creator_id: creatorId, 
+    source_type: 'trend', 
+    source_id: trendData.trend_id,
+    input_text: trendData.description || trendData.trend_name || ''
+  });
 export const generateContentFromAssignment = (creatorId, assignmentId) => 
-  api.post('/content/generate', { creator_id: creatorId, source: 'assignment', assignment_id: assignmentId });
+  api.post('/content/generate', { 
+    creator_id: creatorId, 
+    source_type: 'assignment', 
+    source_id: assignmentId,
+    input_text: ''
+  });
 export const getContentIdea = (id) => api.get(`/content/${id}`);
 export const generateVoiceover = (scriptText, voiceId = 'Joanna') => 
   api.post('/content/voiceover', { script_text: scriptText, voice_id: voiceId });

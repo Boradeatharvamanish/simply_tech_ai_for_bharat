@@ -38,6 +38,7 @@ Resources:
       FunctionName: creator-brand-platform-content-handler
       CodeUri: ../src/lambdas/content/
       Handler: handler.lambda_handler
+      Timeout: 120
       Role: arn:aws:iam::818811142258:role/creator-brand-platform-lambda-role
       Layers:
         - !Ref DependenciesLayer

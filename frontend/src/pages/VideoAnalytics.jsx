@@ -258,6 +258,28 @@ export default function VideoAnalytics({ user }) {
 
       {analysisResults && analysisResults.status === 'complete' && (
         <div>
+          {/* Demo Mode Banner */}
+          <div style={{
+            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            color: 'white',
+            padding: '20px 30px',
+            borderRadius: '8px',
+            marginBottom: '20px',
+            boxShadow: '0 4px 12px rgba(102, 126, 234, 0.3)',
+            border: '2px solid rgba(255, 255, 255, 0.2)'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
+              <span style={{ fontSize: '24px', marginRight: '12px' }}>ℹ️</span>
+              <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '600' }}>Demo Mode - Sample Analysis Data</h3>
+            </div>
+            <p style={{ margin: '8px 0 0 36px', fontSize: '14px', lineHeight: '1.6', opacity: 0.95 }}>
+              The analysis results shown below are sample data for demonstration purposes. 
+              In production, this feature will use Amazon Rekognition for visual analysis, 
+              Amazon Transcribe for speech analysis, and FFmpeg for technical analysis to provide 
+              real AI-powered insights from your uploaded videos.
+            </p>
+          </div>
+
           {/* Performance Predictions */}
           <div style={{
             background: 'white',
